@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSelect - Find Your Perfect College & Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #e63946;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3ab0d5;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2d0a82;
+        }
+
+        /* Page Container */
+        .page-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(rgba(67, 97, 238, 0.9), rgba(58, 12, 163, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 50px;
+            padding: 0.5rem;
+            display: flex;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: var(--secondary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background: #f0f4ff;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: var(--primary);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-tab {
+            padding: 0.8rem 1.5rem;
+            background: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .category-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .category-tab:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .category-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-item {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .category-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .category-item:hover i {
+            color: white;
+        }
+
+        /* Colleges Section */
+        .colleges {
+            padding: 5rem 0;
+            background: #f0f4ff;
+        }
+
+        .college-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid #ddd;
+            background: white;
+            min-width: 200px;
+        }
+
+        .college-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .college-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .college-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .college-img {
+            height: 200px;
+            background: var(--primary);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .college-info {
+            padding: 1.5rem;
+        }
+
+        .college-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .college-location {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .college-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+
+        .college-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Course Page */
+        .course-header {
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .course-details {
+            padding: 3rem 0;
+            background: white;
+        }
+
+        .course-info {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .course-description {
+            line-height: 1.8;
+        }
+
+        .course-highlights {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .highlight-list {
+            list-style: none;
+        }
+
+        .highlight-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .highlight-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Compare Page */
+        .compare-container {
+            padding: 3rem 0;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .compare-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .compare-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Admission Page */
+        .admission-process {
+            padding: 3rem 0;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+
+            .search-box input, .search-box button {
+                border-radius: 10px;
+                margin: 0.2rem 0;
+            }
+
+            .course-info {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduSelect</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="colleges">Colleges</a></li>
+                        <li><a href="#" class="nav-link" data-page="courses">Courses</a></li>
+                        <li><a href="#" class="nav-link" data-page="compare">Compare</a></li>
+                        <li><a href="#" class="nav-link" data-page="admissions">Admissions</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Login</button>
+                    <button class="btn btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page-container active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Find Your Perfect College & Course</h1>
+                <p>Discover 1000+ colleges and 500+ courses across India. Compare pricing and get admission guidance to build your bright future.</p>
+                <div class="search-box">
+                    <input type="text" placeholder="Search for colleges, courses, or locations...">
+                    <button>Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose EduSelect?</h2>
+                    <p>We provide comprehensive tools and resources to help students make informed decisions about their education.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3>1000+ Colleges</h3>
+                        <p>Access detailed information about colleges across India, from top-tier institutions to specialized centers.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>500+ Courses</h3>
+                        <p>Explore a wide range of courses across various disciplines to match your interests and career goals.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Price Comparison</h3>
+                        <p>Compare tuition fees and other expenses across multiple colleges to find the best value for your education.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Admission Assistance</h3>
+                        <p>Get personalized guidance through the admission process with our expert counselors and resources.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>Follow these simple steps to find and apply to your dream college</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Explore Options</h3>
+                        <p>Browse through our extensive database of colleges and courses based on your interests.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Compare & Shortlist</h3>
+                        <p>Compare colleges based on fees, rankings, facilities, and other important factors.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Apply</h3>
+                        <p>Submit applications to your selected colleges through our streamlined platform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Popular Course Categories</h2>
+                    <p>Discover courses across various fields of study</p>
+                </div>
+                <div class="category-tabs">
+                    <div class="category-tab active">All Categories</div>
+                    <div class="category-tab">Engineering</div>
+                    <div class="category-tab">Medical</div>
+                    <div class="category-tab">Business</div>
+                    <div class="category-tab">Arts</div>
+                    <div class="category-tab">Science</div>
+                </div>
+                <div class="category-content">
+                    <div class="category-item">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Computer Science</h3>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Medicine</h3>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Business Management</h3>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>Fine Arts</h3>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Mechanical Engineering</h3>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Law</h3>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-flask"></i>
+                        <h3>Biotechnology</h3>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-film"></i>
+                        <h3>Media Studies</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Colleges Section -->
+        <section class="colleges">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Featured Colleges</h2>
+                    <p>Explore some of the top colleges in our database</p>
+                </div>
+                <div class="college-filters">
+                    <select class="filter-select">
+                        <option>All Locations</option>
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Bangalore</option>
+                        <option>Chennai</option>
+                        <option>Kolkata</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>All Courses</option>
+                        <option>Engineering</option>
+                        <option>Medical</option>
+                        <option>Business</option>
+                        <option>Arts</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Sort By: Rating</option>
+                        <option>Sort By: Price Low to High</option>
+                        <option>Sort By: Price High to Low</option>
+                    </select>
+                </div>
+                <div class="college-cards">
+                    <div class="college-card">
+                        <div class="college-img" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1464&q=80');"></div>
+                        <div class="college-info">
+                            <h3>Indian Institute of Technology Delhi</h3>
+                            <div class="college-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Delhi, India</span>
+                            </div>
+                            <div class="college-features">
+                                <div class="feature">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.8/5</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Engineering</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>5000+ Students</span>
+                                </div>
+                            </div>
+                            <div class="college-price">₹2,50,000/year</div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                    <div class="college-card">
+                        <div class="college-img" style="background-image: url('https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80');"></div>
+                        <div class="college-info">
+                            <h3>All India Institute of Medical Sciences</h3>
+                            <div class="college-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>New Delhi, India</span>
+                            </div>
+                            <div class="college-features">
+                                <div class="feature">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9/5</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Medical</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>3000+ Students</span>
+                                </div>
+                            </div>
+                            <div class="college-price">₹1,20,000/year</div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                    <div class="college-card">
+                        <div class="college-img" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80');"></div>
+                        <div class="college-info">
+                            <h3>Indian Institute of Management Bangalore</h3>
+                            <div class="college-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Bangalore, India</span>
+                            </div>
+                            <div class="college-features">
+                                <div class="feature">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.7/5</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Business</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>2000+ Students</span>
+                                </div>
+                            </div>
+                            <div class="college-price">₹8,00,000/year</div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Find Your Perfect College?</h2>
+                <p>Join thousands of students who have found their ideal educational path through EduSelect. Start your journey today!</p>
+                <button class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem;">Get Started Now</button>
+            </div>
+        </section>
+    </section>
+
+    <!-- Colleges Page -->
+    <section id="colleges" class="page-container">
+        <div class="course-header">
+            <div class="container">
+                <h1>Browse Colleges</h1>
+                <p>Explore 1000+ colleges across India with detailed information and comparison tools</p>
+            </div>
+        </div>
+
+        <section class="colleges">
+            <div class="container">
+                <div class="college-filters">
+                    <select class="filter-select">
+                        <option>All Locations</option>
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Bangalore</option>
+                        <option>Chennai</option>
+                        <option>Kolkata</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>All Courses</option>
+                        <option>Engineering</option>
+                        <option>Medical</option>
+                        <option>Business</option>
+                        <option>Arts</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>All College Types</option>
+                        <option>Government</option>
+                        <option>Private</option>
+                        <option>Deemed University</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Sort By: Rating</option>
+                        <option>Sort By: Price Low to High</option>
+                        <option>Sort By: Price High to Low</option>
+                    </select>
+                </div>
+                <div class="college-cards">
+                    <!-- College cards would be dynamically loaded here -->
+                    <div class="college-card">
+                        <div class="college-img" style="background-image: url('https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80');"></div>
+                        <div class="college-info">
+                            <h3>All India Institute of Medical Sciences</h3>
+                            <div class="college-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>New Delhi, India</span>
+                            </div>
+                            <div class="college-features">
+                                <div class="feature">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9/5</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Medical</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>3000+ Students</span>
+                                </div>
+                            </div>
+                            <div class="college-price">₹1,20,000/year</div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                    <!-- More college cards would be here -->
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses" class="page-container">
+        <div class="course-header">
+            <div class="container">
+                <h1>Explore Courses</h1>
+                <p>Discover 500+ courses across various disciplines to match your interests and career goals</p>
+            </div>
+        </div>
+
+        <section class="categories">
+            <div class="container">
+                <div class="category-tabs">
+                    <div class="category-tab active">All Categories</div>
+                    <div class="category-tab">Engineering</div>
+                    <div class="category-tab">Medical</div>
+                    <div class="category-tab">Business</div>
+                    <div class="category-tab">Arts</div>
+                    <div class="category-tab">Science</div>
+                </div>
+                <div class="category-content">
+                    <!-- Course items would be dynamically loaded here -->
+                    <div class="category-item">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Computer Science</h3>
+                        <p>B.Tech, M.Tech, BCA, MCA</p>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Medicine</h3>
+                        <p>MBBS, BDS, BAMS, BHMS</p>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Business Management</h3>
+                        <p>BBA, MBA, BMS, PGDM</p>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>Fine Arts</h3>
+                        <p>BFA, MFA, BVA, MVA</p>
+                    </div>
+                    <!-- More course items would be here -->
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Compare Page -->
+    <section id="compare" class="page-container">
+        <div class="course-header">
+            <div class="container">
+                <h1>Compare Colleges</h1>
+                <p>Make informed decisions by comparing colleges based on fees, facilities, rankings, and more</p>
+            </div>
+        </div>
+
+        <section class="compare-container">
+            <div class="container">
+                <div class="compare-grid">
+                    <div class="compare-header">Criteria</div>
+                    <div class="compare-header">IIT Delhi</div>
+                    <div class="compare-header">AIIMS Delhi</div>
+                    <div class="compare-header">IIM Bangalore</div>
+
+                    <div class="compare-item">Annual Fees</div>
+                    <div class="compare-item">₹2,50,000</div>
+                    <div class="compare-item">₹1,20,000</div>
+                    <div class="compare-item">₹8,00,000</div>
+
+                    <div class="compare-item">Average Placement</div>
+                    <div class="compare-item">₹18 LPA</div>
+                    <div class="compare-item">₹12 LPA</div>
+                    <div class="compare-item">₹25 LPA</div>
+
+                    <div class="compare-item">Student Faculty Ratio</div>
+                    <div class="compare-item">12:1</div>
+                    <div class="compare-item">8:1</div>
+                    <div class="compare-item">10:1</div>
+
+                    <div class="compare-item">Campus Size</div>
+                    <div class="compare-item">320 acres</div>
+                    <div class="compare-item">150 acres</div>
+                    <div class="compare-item">100 acres</div>
+
+                    <div class="compare-item">Hostel Facilities</div>
+                    <div class="compare-item">Available</div>
+                    <div class="compare-item">Available</div>
+                    <div class="compare-item">Available</div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Admissions Page -->
+    <section id="admissions" class="page-container">
+        <div class="course-header">
+            <div class="container">
+                <h1>Admission Process</h1>
+                <p>Get step-by-step guidance for college admissions and application procedures</p>
+            </div>
+        </div>
+
+        <section class="admission-process">
+            <div class="container">
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div>
+                            <h3>Research & Shortlist</h3>
+                            <p>Explore colleges and courses based on your interests, eligibility, and career goals. Use our comparison tools to create a shortlist of preferred institutions.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h3>Check Eligibility</h3>
+                            <p>Review admission criteria, required entrance exams, minimum percentage requirements, and other eligibility conditions for your shortlisted colleges.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div>
+                            <h3>Application & Documents</h3>
+                            <p>Fill out application forms accurately and submit required documents such as academic transcripts, entrance exam scores, and identification proofs.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Fee Payment & Submission</h3>
+                            <p>Pay application fees through secure payment gateways and submit your completed applications before the deadlines.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div>
+                            <h3>Follow Up & Admission</h3>
+                            <p>Track your application status, prepare for interviews or counseling sessions, and complete the final admission formalities upon selection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page-container">
+        <div class="course-header">
+            <div class="container">
+                <h1>About EduSelect</h1>
+                <p>Your trusted partner in educational journey and college selection</p>
+            </div>
+        </div>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Mission</h2>
+                    <p>To empower students with comprehensive information and tools to make informed decisions about their higher education.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To become India's most trusted education platform that helps every student find their perfect educational path.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Our Growth</h3>
+                        <p>We've helped over 50,000 students find their ideal colleges and courses since our inception in 2020.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Our Team</h3>
+                        <p>Our team consists of education experts, career counselors, and technology professionals dedicated to student success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EduSelect</h3>
+                    <p>Your trusted partner in finding the right college and course for a bright future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="colleges">Colleges</a></li>
+                        <li><a href="#" class="nav-link" data-page="courses">Courses</a></li>
+                        <li><a href="#" class="nav-link" data-page="compare">Compare</a></li>
+                        <li><a href="#" class="nav-link" data-page="admissions">Admissions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Categories</h3>
+                    <ul>
+                        <li><a href="#">Engineering</a></li>
+                        <li><a href="#">Medical</a></li>
+                        <li><a href="#">Business Management</a></li>
+                        <li><a href="#">Computer Science</a></li>
+                        <li><a href="#">Law</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education Street, Mumbai</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@eduselect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 EduSelect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-container');
+            
+            // Function to show a specific page
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Add click event to nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Scroll to top when navigating
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Category tabs functionality
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                });
+            });
+            
+            // College card hover effect
+            const collegeCards = document.querySelectorAll('.college-card');
+            
+            collegeCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
